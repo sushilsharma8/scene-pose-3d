@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scene-pose-3d"
+version = "0.1.0"
+description = "Reconstruct a metric 3D scene from RGB-D video and place people in it as tracked 3D skeletons."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Sushil Sharma" }]
+keywords = ["rgb-d", "visual-odometry", "pose-estimation", "slam", "computer-vision"]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "opencv-python-headless>=4.8",
+    "open3d>=0.18",
+    "PyYAML>=6.0",
+    "matplotlib>=3.7",
+    "imageio>=2.31",
+    "imageio-ffmpeg>=0.4.9",
+    "pillow>=10.0",
+    "mediapipe>=0.10.14",
+    "onnxruntime>=1.16",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+scene-pose3d = "scene_pose3d.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

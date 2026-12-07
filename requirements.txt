@@ -1,0 +1,12 @@
+numpy>=1.24
+scipy>=1.10
+opencv-python-headless>=4.8
+open3d>=0.18
+PyYAML>=6.0
+matplotlib>=3.7
+imageio>=2.31
+imageio-ffmpeg>=0.4.9
+pillow>=10.0
+mediapipe>=0.10.14
+onnxruntime>=1.16
+pytest>=7.0
