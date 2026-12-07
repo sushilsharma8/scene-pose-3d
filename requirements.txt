@@ -10,3 +10,4 @@ pillow>=10.0
 mediapipe>=0.10.14
 onnxruntime>=1.16
 pytest>=7.0
+gradio>=4.44

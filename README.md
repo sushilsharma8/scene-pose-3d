@@ -127,6 +127,14 @@ python -m scene_pose3d.run --dataset mono --seq fr1_xyz
 python -m scene_pose3d.run --dataset mono --video path/to/video.mp4
 ```
 
+### Local app
+
+```bash
+python -m scene_pose3d.app
+```
+
+That opens a page at `http://127.0.0.1:7860`. Pick a downloaded TUM sequence or a video, set the frame count (100 is a sensible start), and press Run. The page shows the reconstruction clip, the trajectory plot, and the ATE/RPE numbers from that run. A video has no ground truth, so the plot is the camera path in arbitrary units.
+
 Useful flags: `--stride`, `--max-frames`, `--no-pose-graph`, `--no-mask-dynamic`, `--skip-pose`, `--voxel`, `--fusion-stride`, `--config configs/default.yaml`.
 
 Outputs for a run land in `outputs/<sequence>/`:
@@ -156,6 +164,7 @@ The tests cover Umeyama alignment, ATE/RPE, backprojection, pose-graph residuals
 ```text
 src/scene_pose3d/
   run.py                python -m scene_pose3d.run
+  app.py                python -m scene_pose3d.app
   cli.py                argparse / YAML
   pipeline.py           RGB-D and monocular drivers
   download.py           TUM archive download
